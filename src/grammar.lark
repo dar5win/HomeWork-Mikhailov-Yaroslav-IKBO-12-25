@@ -1,0 +1,17 @@
+start: (declaration | value)*
+declaration: _SET NAME "=" value
+?value: NUMBER -> number
+      | array
+      | reference
+array: "(" _LIST value* ")"
+reference: "#[" NAME "]"
+
+_SET: /set(?![a-z])/
+_LIST: /list(?![a-z])/
+NAME: /[a-z]+/
+NUMBER: /\d+\.\d*/
+COMMENT: /\|\|[^\r\n]*/
+
+%import common.WS
+%ignore WS
+%ignore COMMENT
