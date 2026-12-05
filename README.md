@@ -14,9 +14,10 @@
 .\run.bat test
 ```
 
-Скрипт использует Lark из соседней папки `offline`, если она есть.
-Он ищет `python` в PATH и проверяет стандартный путь Python из MSYS2
-UCRT64. Для другого пути задайте переменную окружения `PYTHON_EXE`.
+Скрипту нужен Python 3.11 или новее. Он использует Lark из соседней папки
+`offline`, если она есть. Python ищется в PATH, через команду `py -3`
+и в стандартной папке MSYS2 UCRT64. Если Python установлен в другом месте,
+укажите полный путь к `python.exe` в переменной `PYTHON_EXE`.
 
 Для клона репозитория потребуется Python 3.11 или новее.
 Установите зависимость и запустите программу из корня проекта:
@@ -54,9 +55,9 @@ python -m unittest discover -s tests -v
 ## Примеры
 
 ```powershell
-python -m src -i examples/weather.cfg -o weather.toml
-python -m src -i examples/production.cfg -o production.toml
-python -m src -i examples/graphics.cfg -o graphics.toml
+.\run.bat -i examples/weather.cfg -o weather.toml
+.\run.bat -i examples/production.cfg -o production.toml
+.\run.bat -i examples/graphics.cfg -o graphics.toml
 ```
 
 | Пример | Предметная область | Строка результата |

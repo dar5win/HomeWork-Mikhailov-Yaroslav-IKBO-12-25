@@ -9,7 +9,7 @@ reference: "#[" NAME "]"
 _SET: /set(?![a-z])/
 _LIST: /list(?![a-z])/
 NAME: /[a-z]+/
-NUMBER: /\d+\.\d*/
+NUMBER: /\d+\.\d*(?![\d.])/
 COMMENT: /\|\|[^\r\n]*/
 
 %import common.WS

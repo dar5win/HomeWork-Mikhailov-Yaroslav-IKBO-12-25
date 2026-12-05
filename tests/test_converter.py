@@ -49,7 +49,8 @@ class ConverterTests(unittest.TestCase):
                 self.assertEqual(convert(source), "values = []\n")
 
     def test_syntax_errors(self):
-        invalid = ("1", "-1.", ".5", "1.e2", "(list 1., 2.)",
+        invalid = ("1", "-1.", ".5", "1.e2", "1.2.", "(list 1.2.)",
+                   "(list 1., 2.)",
                    "(list 1.", "set X = 2.", "setbad = 1.", "#[x")
         for source in invalid:
             with self.subTest(source=source):

@@ -18,7 +18,8 @@ class ConfigError(ValueError):
 
 def error_at(token: Token, message: str) -> ConfigError:
     """Добавить номер строки и столбца к сообщению."""
-    return ConfigError(f"строка {token.line}, столбец {token.column}: {message}")
+    location = f"строка {token.line}, столбец {token.column}"
+    return ConfigError(f"{location}: {message}")
 
 
 @v_args(inline=True)
